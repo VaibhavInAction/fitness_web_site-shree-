@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Physique Lab
 
-## Getting Started
+Marketing site for Shrivatsa Ayachit, certified personal trainer.
+Phase 1 only: public pages + lead capture. Admin panel and client portal come later.
 
-First, run the development server:
+## Run it
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. Full step-by-step guide — every page, database setup,
+production build, deploy, troubleshooting — in [RUNNING.md](RUNNING.md).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Before it goes live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Fill in the content.** Every word, price and phone number is in [lib/content.js](lib/content.js).
+   Search for `TODO` and `PLACEHOLDER` — nothing marked that way should survive launch.
+2. **Set up the database.** Create a Supabase project, run [supabase/schema.sql](supabase/schema.sql)
+   in the SQL editor, then copy `.env.example` to `.env.local` and fill in the URL and service key.
+   Until this is done the lead form shows the phone/WhatsApp fallback instead of saving.
+3. **Add real photos.** Every `<Photo>` component is a labelled empty slot. Replace with
+   `next/image` and compress before uploading — the transformation shots will be huge.
+4. **Lead alerts (optional).** Add the Twilio variables to get a WhatsApp message when a lead
+   comes in. Without them leads still save, you just have to check the database.
 
-## Learn More
+## Layout
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  page.js              home
+  services/            list + one indexable page per service
+  about, results, pricing, contact, privacy, terms
+  api/leads/route.js   validates, saves to Supabase, alerts the owner
+components/            nav, footer, lead form, whatsapp button, photo placeholder
+lib/content.js         all copy — the only file you edit for content changes
+lib/supabase.js        server-side client (service key, never import client-side)
+lib/notify.js          Twilio alert, best effort
+supabase/schema.sql    leads table
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub, import in Vercel, add the same environment variables there, point
+`physiquelab.in` at it.

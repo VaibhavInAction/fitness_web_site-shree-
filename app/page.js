@@ -1,69 +1,147 @@
-import Image from "next/image";
+import Link from "next/link";
+import LeadForm from "@/components/lead-form";
+import Photo from "@/components/photo";
+import { packages, philosophy, results, services, site, whatsappLink } from "@/lib/content";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
+    <>
+      {/* Hero */}
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:py-24">
+        <div>
+          <p className="text-sm uppercase tracking-[0.2em] text-accent">
+            {site.trainer} — Certified Personal Trainer
+          </p>
+          <h1 className="mt-4 font-display text-5xl font-bold uppercase leading-[0.95] sm:text-7xl">
+            More than
+            <br />
+            muscle.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+          <p className="mt-6 max-w-md text-lg text-muted">{site.intro}</p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/contact"
+              className="bg-accent px-6 py-4 text-center font-display text-lg font-bold uppercase tracking-wide text-ink"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
+              Book a free assessment
+            </Link>
             <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener"
+              className="border border-line px-6 py-4 text-center font-display text-lg font-bold uppercase tracking-wide hover:border-accent"
             >
-              Learning
-            </a>{" "}
-            center.
+              WhatsApp
+            </a>
+          </div>
+
+          <p className="mt-5 text-sm text-muted">
+            First assessment is free — movement screen, measurements, and a plan.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <Photo label="Hero photo — Shrivatsa coaching, real session" className="aspect-[4/5]" />
+      </section>
+
+      {/* Philosophy */}
+      <section className="border-y border-line bg-ink-soft">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <h2 className="font-display text-3xl font-bold uppercase sm:text-4xl">
+            How training works here
+          </h2>
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
+            {philosophy.map((p, i) => (
+              <div key={p.title} className="fade-up">
+                <p className="font-display text-4xl font-bold text-accent">0{i + 1}</p>
+                <h3 className="mt-2 font-display text-2xl font-bold uppercase">{p.title}</h3>
+                <p className="mt-2 text-muted">{p.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Services */}
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <h2 className="font-display text-3xl font-bold uppercase sm:text-4xl">What I coach</h2>
+        <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <Link
+              key={s.slug}
+              href={`/services/${s.slug}`}
+              className="group bg-ink p-7 hover:bg-ink-soft"
+            >
+              <h3 className="font-display text-2xl font-bold uppercase group-hover:text-accent">
+                {s.title}
+              </h3>
+              <p className="mt-2 text-sm text-muted">{s.summary}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Results */}
+      <section className="border-y border-line bg-ink-soft">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <div className="flex items-end justify-between gap-4">
+            <h2 className="font-display text-3xl font-bold uppercase sm:text-4xl">Results</h2>
+            <Link href="/results" className="text-sm text-accent">
+              See all →
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {results.map((r, i) => (
+              <div key={i} className="fade-up">
+                <Photo label={`Before / after — ${r.name}`} className="aspect-square" />
+                <p className="mt-3 font-display text-xl font-bold uppercase">{r.name}</p>
+                <p className="text-sm text-muted">{r.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing teaser */}
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <h2 className="font-display text-3xl font-bold uppercase sm:text-4xl">Packages</h2>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {packages.map((p) => (
+            <div
+              key={p.name}
+              className={`border p-7 ${p.featured ? "border-accent" : "border-line"}`}
+            >
+              <p className="font-display text-2xl font-bold uppercase">{p.name}</p>
+              <p className="mt-3 font-display text-4xl font-bold text-accent">{p.price}</p>
+              <p className="text-sm text-muted">{p.per}</p>
+              <p className="mt-4 text-sm">{p.sessions}</p>
+            </div>
+          ))}
+        </div>
+        <Link href="/pricing" className="mt-8 inline-block text-sm text-accent">
+          Full comparison →
+        </Link>
+      </section>
+
+      {/* Lead form */}
+      <section id="book" className="border-t border-line bg-ink-soft">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2">
+          <div>
+            <h2 className="font-display text-4xl font-bold uppercase leading-none sm:text-5xl">
+              Start with a<br />
+              <span className="text-accent">free assessment</span>
+            </h2>
+            <p className="mt-5 max-w-sm text-muted">
+              Thirty minutes. Movement screen, measurements, and an honest answer on what it will
+              take. No obligation to sign up.
+            </p>
+            <a href={`tel:+91${site.phone}`} className="mt-6 block font-display text-2xl font-bold">
+              +91 {site.phone}
+            </a>
+          </div>
+          <LeadForm />
+        </div>
+      </section>
+    </>
   );
 }
